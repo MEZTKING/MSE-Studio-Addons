@@ -361,7 +361,7 @@
       "size_mb": 0.0,
       "size": 1164,
       "sha256": "ebbb2d1524d457ff4056f47655d92f8f560912192c101d9230024a13b39c7499",
-      "downloads": 5,
+      "downloads": 6,
       "versions": [
         {
           "version": "1.0.1",
@@ -415,10 +415,10 @@
     },
     {
       "id": "playtest",
-      "name": "Playtest",
-      "version": "1.0.1",
+      "name": "Quick playtest",
+      "version": "1.0.3",
       "kind": "page",
-      "description": "Goldfish your deck: deal opening hands (with the free mulligan of multiplayer Commander), keep or mulligan, play turns – draw, play cards, tap them, life and poison counters – and see the odds of having the cards you need by a given turn. Plays your own cards as MSE draws them, real cards with their real pictures, or any decklist (Decklists → Playtest). Until MSE Studio 0.25 this page came with the app.",
+      "description": "A quick goldfish of your deck: deal opening hands (with the free mulligan of multiplayer Commander), keep or mulligan, play turns – draw, play cards, tap them, life and poison counters – and see the odds of having the cards you need by a given turn. Plays your own cards as MSE draws them, real cards with their real pictures, or any decklist (Decklists → Quick playtest). Until MSE Studio 0.25 this page came with the app.",
       "author": "MEZTKING",
       "homepage": "https://github.com/MEZTKING/MSE-Studio-Addons/tree/main/addons/playtest",
       "license": "MIT",
@@ -432,22 +432,34 @@
       "page": {
         "module": "playtest_page",
         "class": "PlaytestPage",
-        "title": "Playtest",
+        "title": "Quick playtest",
         "icon": "playing_cards",
         "section": "Review",
         "order": 10,
-        "tooltip": "Playtest · opening hands, turns and odds"
+        "tooltip": "Quick playtest · opening hands, turns and odds"
       },
       "tasks": [
         "playtest",
         "guide"
       ],
-      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.1/playtest-1.0.1.zip",
+      "mobile": {
+        "api": 1,
+        "page": "mobile/index.html",
+        "title": "Quick playtest",
+        "icon": "cards",
+        "where": "deck"
+      },
+      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.3/playtest-1.0.3.zip",
       "size_mb": 0.0,
-      "size": 13114,
-      "sha256": "c3ee25f32ac0b8cfb57656f2a4b43fd7d84aef4877fbbe85ed1baa444ba5d77e",
-      "downloads": 4,
+      "size": 22302,
+      "sha256": "a7e652a1f5c54abbafbee8f4c4869eb0dc3440df13e31198c85493a92eb12c04",
+      "downloads": 5,
       "versions": [
+        {
+          "version": "1.0.3",
+          "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.3/playtest-1.0.3.zip",
+          "date": "2026-12-01"
+        },
         {
           "version": "1.0.1",
           "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.1/playtest-1.0.1.zip",
