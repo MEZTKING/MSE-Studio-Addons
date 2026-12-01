@@ -27,6 +27,16 @@ them that add-ons in this store are checked. So before merging a **page** or
 - [ ] It installs and works in the newest MSE Studio (Install from file…), and
       switching it off and uninstalling it leave nothing broken.
 
+**Pages for the phone** (`"mobile"`, a folder of web code): the same list,
+for its `.js` files too – and:
+
+- [ ] No code from anywhere else (no `<script src="https://…">`, no
+      `eval`, `new Function` or `import()` of downloaded text).
+- [ ] `hosts` lists only what the page needs and its description says so;
+      `open` only the sites its links go to.
+- [ ] Changes to cards only through `MseStudio.propose` / `setZone(s)`, and
+      AI only through `MseStudio.ai`, behind `MseStudio.ai.enabled()`.
+
 **Card lists** are only JSON – check the cards are the author's own wording (no
 copied real card text or art) and the check action passes.
 

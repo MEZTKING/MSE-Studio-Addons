@@ -15,6 +15,11 @@ Goldfish a deck – yours, or one on the Decklists page:
   have.
 - **Decklists → Playtest** plays an imported decklist here.
 
+**On the phone** (MSE Studio Mobile 0.4.0-beta.13 or newer, 1.0.2): the same game on the deck you
+have open – hands, mulligans, turns, tapping, life and poison – and the same odds. Your cards show as
+drawn when the phone has their pictures (0.4.0-beta.14), real cards as text. `mobile/game.js` is
+`game.py` in JavaScript; `tests/test_playtest_mobile.py` keeps them the same.
+
 Until MSE Studio 0.25 this page came with the app; now it's here so it's only
 there for people who want it. Without it, MSE Studio offers to get it when you
 press Playtest on the Decklists page.
