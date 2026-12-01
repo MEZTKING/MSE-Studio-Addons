@@ -619,6 +619,37 @@ come with MSE Studio (the Card ideas lists) are in the app's
 `resources\addons` folder; an installed copy with the same id replaces the
 bundled one.
 
+## Pages for the phone
+
+MSE Studio Mobile (the Android app) uses the same store. Data add-ons (card
+lists, formats, templates, characters, looks) work there as they are. A page
+can't run on the phone (no Python), but an add-on can bring a second page for
+the phone: web code (HTML, JavaScript, CSS) in its own folder, shown in the
+app with a small bridge to the open deck.
+
+```json
+"mobile": {"api": 1, "page": "mobile/index.html", "title": "Playtest",
+           "icon": "cards", "where": "deck",
+           "hosts": ["api.scryfall.com"], "open": ["tcgplayer.com"],
+           "deck_files": ["my-addon.json"]}
+```
+
+- `where`: `deck` (on the deck's top bar, with the open deck) or `app` (in ⋮).
+- `hosts`: internet addresses the page may reach; the phone asks the person
+  once. Without any, the page has no internet. `open`: addresses its links
+  may open in the phone's browser (a shop). `deck_files`: files of its own in
+  the deck's folder it may read and write (never `project.json` or `notes.md`).
+- The page talks to the app through `MseStudio` (every call a promise):
+  `app()`, `deck()`, `cards()`, `card(id)`, `deckExport()` (the `.deck.json`),
+  `picture(id)`, `zones()`, `propose(changes, why)`, `setZone(…)`,
+  `setZones(…)`, `deckFile.read/write`, `data.read/write/list/remove` (its own
+  folder), `ai.enabled()`, `ai.ask(system, prompt, schema)`, `toast(text)`,
+  `close()`. Cards change only after the person has seen each change and said
+  yes, as one step they can undo. The full list is the MSE Studio Mobile
+  repository's `docs/MOBILE_ADDONS.md`.
+- Keep the page's logic in a file of its own and test it against the add-on's
+  Python under node, as Playtest does (`tests/test_playtest_mobile.py`).
+
 ## Add-ons that arrive when needed
 
 From MSE Studio 0.25.2, a store add-on with `tasks` isn't offered up front:

@@ -1,7 +1,7 @@
 {
   "id": "playtest",
   "name": "Quick playtest",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "kind": "page",
   "description": "A quick goldfish of your deck: deal opening hands (with the free mulligan of multiplayer Commander), keep or mulligan, play turns – draw, play cards, tap them, life and poison counters – and see the odds of having the cards you need by a given turn. Plays your own cards as MSE draws them, real cards with their real pictures, or any decklist (Decklists → Quick playtest). Until MSE Studio 0.25 this page came with the app.",
   "author": "MEZTKING",
@@ -22,6 +22,13 @@
     "section": "Review",
     "order": 10,
     "tooltip": "Quick playtest · opening hands, turns and odds"
+  },
+  "mobile": {
+    "api": 1,
+    "page": "mobile/index.html",
+    "title": "Playtest",
+    "icon": "cards",
+    "where": "deck"
   },
   "tasks": [
     "playtest",
