@@ -1,4 +1,4 @@
-// Playtest on the phone: goldfish the open deck – opening hands, keep or
+// Quick playtest on the phone: goldfish the open deck – opening hands, keep or
 // mulligan, play turns (draw, play, tap, discard, life and poison) – and the
 // odds of having the cards you need by a turn. Your cards as they're drawn
 // (when the phone has the pictures), real cards as text. Nothing is changed
@@ -47,7 +47,7 @@
       return pictures();
     }).catch(function (e) {
       app.textContent = '';
-      app.appendChild(el('p', { text: "Playtest couldn't read the deck: " + ((e && e.message) || e) }));
+      app.appendChild(el('p', { text: "Quick playtest couldn't read the deck: " + ((e && e.message) || e) }));
     });
   }
 

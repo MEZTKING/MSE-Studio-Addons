@@ -628,7 +628,7 @@ the phone: web code (HTML, JavaScript, CSS) in its own folder, shown in the
 app with a small bridge to the open deck.
 
 ```json
-"mobile": {"api": 1, "page": "mobile/index.html", "title": "Playtest",
+"mobile": {"api": 1, "page": "mobile/index.html", "title": "Quick playtest",
            "icon": "cards", "where": "deck",
            "hosts": ["api.scryfall.com"], "open": ["tcgplayer.com"],
            "deck_files": ["my-addon.json"]}
@@ -648,7 +648,7 @@ app with a small bridge to the open deck.
   yes, as one step they can undo. The full list is the MSE Studio Mobile
   repository's `docs/MOBILE_ADDONS.md`.
 - Keep the page's logic in a file of its own and test it against the add-on's
-  Python under node, as Playtest does (`tests/test_playtest_mobile.py`).
+  Python under node, as Quick playtest does (`tests/test_playtest_mobile.py`).
 
 ## Add-ons that arrive when needed
 
