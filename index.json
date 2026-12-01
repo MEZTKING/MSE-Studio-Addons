@@ -78,7 +78,7 @@
     {
       "id": "card-database",
       "name": "Card database",
-      "version": "1.4.10",
+      "version": "1.4.11",
       "kind": "page",
       "description": "Every Magic card on your PC from Scryfall's bulk data (import the file you downloaded, or download it here). Search with filters (legal in Commander, Standard, Modern…), pick random cards, build a whole deck for your format – around a commander, or around a key card in fours for 60-card formats – in a play style and themes you pick, see the cards, pick the ones you want or start a new deck with all of them, and add cards as real cards or as your own cards to edit. Decklists look cards up here first.",
       "author": "MEZTKING",
@@ -107,12 +107,17 @@
       "tasks": [
         "decklists"
       ],
-      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.10/card-database-1.4.10.zip",
+      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.11/card-database-1.4.11.zip",
       "size_mb": 0.0,
-      "size": 31373,
-      "sha256": "f4c4cdcf69c3920461bd3f54e18561950984d688b5b16acacb539e6eaa6b99a8",
-      "downloads": 6,
+      "size": 31423,
+      "sha256": "13653f6a98adfed85911ae5b58caf3115f9d6d0668a8eac3a15fc5ecc14afbaf",
+      "downloads": 7,
       "versions": [
+        {
+          "version": "1.4.11",
+          "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.11/card-database-1.4.11.zip",
+          "date": "2026-12-01"
+        },
         {
           "version": "1.4.10",
           "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.10/card-database-1.4.10.zip",
@@ -133,7 +138,7 @@
     {
       "id": "deck-notes",
       "name": "Deck notes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "page",
       "description": "A notes page for each deck: ideas, to-dos and cards to fix, saved by itself as notes.md in the deck's folder. Can make a checklist of every card in the deck.",
       "author": "MEZTKING",
@@ -153,12 +158,17 @@
         "section": "Manage",
         "tooltip": "Notes and to-dos for this deck"
       },
-      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-notes-v1.0.0/deck-notes-1.0.0.zip",
+      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-notes-v1.0.1/deck-notes-1.0.1.zip",
       "size_mb": 0.0,
-      "size": 2108,
-      "sha256": "9fd558c6eaf62a2b39e03e885cf3d9c76ae24cdc6084ebd3c69cc02590e067dc",
+      "size": 2140,
+      "sha256": "e4e8c6b8894b1d321f455b220cc41bf4290fb2ff2a73cdabf03d0c480b963cef",
       "downloads": 1,
       "versions": [
+        {
+          "version": "1.0.1",
+          "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-notes-v1.0.1/deck-notes-1.0.1.zip",
+          "date": "2026-12-01"
+        },
         {
           "version": "1.0.0",
           "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-notes-v1.0.0/deck-notes-1.0.0.zip",
@@ -169,7 +179,7 @@
     {
       "id": "deck-sharing",
       "name": "Deck sharing",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "kind": "page",
       "description": "Share decks with friends: pick a folder you all share on OneDrive, Google Drive or Dropbox and your decks and theirs show up on one list, with a picture, who shared it and a note. Open a friend's deck and it's added to your decks (never over one of yours). Or send a deck as one file on Discord or by e-mail.",
       "author": "MEZTKING",
@@ -192,12 +202,17 @@
         "order": 60,
         "tooltip": "Share decks with friends through a shared folder or a file"
       },
-      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-sharing-v1.1.0/deck-sharing-1.1.0.zip",
+      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-sharing-v1.1.1/deck-sharing-1.1.1.zip",
       "size_mb": 0.0,
-      "size": 11341,
-      "sha256": "82274665fdb3db8fd0f3a087b4e73334ac6ebf813b5711d180e4cbbf9cc08655",
+      "size": 11596,
+      "sha256": "01252a033509224e2ea7e181e3dc52a08b7868957105eb8c76c941fa0d6b4d3a",
       "downloads": 2,
       "versions": [
+        {
+          "version": "1.1.1",
+          "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-sharing-v1.1.1/deck-sharing-1.1.1.zip",
+          "date": "2026-12-01"
+        },
         {
           "version": "1.1.0",
           "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/deck-sharing-v1.1.0/deck-sharing-1.1.0.zip",
@@ -320,7 +335,7 @@
       "size_mb": 0.0,
       "size": 43073,
       "sha256": "1299e05db9d1a289d8dc96880f1a4c0905ade164b1614483a6c9f271eb29bc0e",
-      "downloads": 3,
+      "downloads": 4,
       "versions": [
         {
           "version": "1.0.1",
@@ -416,7 +431,7 @@
     {
       "id": "playtest",
       "name": "Quick playtest",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "kind": "page",
       "description": "A quick goldfish of your deck: deal opening hands (with the free mulligan of multiplayer Commander), keep or mulligan, play turns – draw, play cards, tap them, life and poison counters – and see the odds of having the cards you need by a given turn. Plays your own cards as MSE draws them, real cards with their real pictures, or any decklist (Decklists → Quick playtest). Until MSE Studio 0.25 this page came with the app.",
       "author": "MEZTKING",
@@ -449,12 +464,17 @@
         "icon": "cards",
         "where": "deck"
       },
-      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.3/playtest-1.0.3.zip",
+      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.4/playtest-1.0.4.zip",
       "size_mb": 0.0,
-      "size": 22302,
-      "sha256": "a7e652a1f5c54abbafbee8f4c4869eb0dc3440df13e31198c85493a92eb12c04",
-      "downloads": 5,
+      "size": 22609,
+      "sha256": "274f51633c52062b79bcee46361e77fb8ea78df59124077be131c524392e31b2",
+      "downloads": 6,
       "versions": [
+        {
+          "version": "1.0.4",
+          "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.4/playtest-1.0.4.zip",
+          "date": "2026-12-01"
+        },
         {
           "version": "1.0.3",
           "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/playtest-v1.0.3/playtest-1.0.3.zip",
