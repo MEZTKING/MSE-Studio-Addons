@@ -29,3 +29,10 @@ same pictures MSE Studio shows elsewhere).
 ## 1.0.2
 
 Called *Quick playtest* now: a quick goldfish of opening hands, turns and odds.
+
+## 1.0.3
+
+**On the phone too** (MSE Studio Mobile 0.4.0-beta.13 or newer): the same game on the deck you have open
+– hands, mulligans, turns, tapping, life and poison – and the same odds. Your cards show as drawn when
+the phone has their pictures (0.4.0-beta.14), real cards as text. `mobile/game.js` is `game.py` in
+JavaScript; `tests/test_playtest_mobile.py` keeps them the same.
