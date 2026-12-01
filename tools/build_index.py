@@ -34,7 +34,7 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SECTIONS = {"Create", "Produce", "Review", "Manage"}
 FIELDS = ["id", "name", "version", "kind", "description", "author", "homepage", "license",
           "min_app_version", "tags", "screenshots", "run", "page", "cards", "formats",
-          "click_areas", "templates", "characters", "themes", "tasks", "priority"]
+          "click_areas", "templates", "characters", "themes", "tasks", "priority", "mobile"]
 SKIP = {"__pycache__", ".DS_Store", "Thumbs.db"}
 
 
