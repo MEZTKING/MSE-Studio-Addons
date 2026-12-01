@@ -215,6 +215,12 @@ class CardDatabasePage(QWidget):
             card_finder.remove_finder(_find_cards)
         except ImportError:
             pass
+        for cache in (thumbs.cache(), thumbs.large() if hasattr(thumbs, "large") else None):
+            if cache is not None:
+                try:
+                    cache.ready.disconnect(self._thumb_ready)
+                except (RuntimeError, TypeError):
+                    pass
         forget(self._jobs)                # the page is going: nothing may call it back
         self._fit_timer.stop()
 

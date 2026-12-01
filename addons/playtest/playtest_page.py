@@ -302,6 +302,10 @@ class PlaytestPage(QWidget):
     def shutdown(self):
         """The page is going (pages rebuilt, the deck closed): its jobs stop and
         don't call it back."""
+        try:
+            thumbs.cache().ready.disconnect(self._thumb_ready)
+        except (RuntimeError, TypeError):
+            pass
         forget(self._jobs)
 
     def _bottomed_done(self):
@@ -329,7 +333,8 @@ class PlaytestPage(QWidget):
         self._build_cards()
         cards = self._cards()
         from mse_studio.pipeline import order
-        backs = order.back_of(self.main.project) if self._n_custom else {}
+        p = self.main.project
+        backs = order.back_of(p) if (self._n_custom and p is not None) else {}
         self.rows = [i for i, c in enumerate(cards)      # back cards travel with their front
                      if not deck_stats.is_token(c) and i not in backs]
         self._pix.clear()
@@ -352,7 +357,7 @@ class PlaytestPage(QWidget):
             pick = 1 if self.commander.count() > 1 else 0
         self.commander.setCurrentIndex(max(0, pick))
         self.commander.blockSignals(False)
-        self._matchers = dict(playtest.matchers(self.main.project))
+        self._matchers = dict(playtest.matchers(self.main.project)) if self.main.project is not None else {}
         names = sorted({cards[i].name for i in self.rows if cards[i].name})
         for n in names:
             self._matchers[f"Card: {n}"] = (lambda n: lambda c: c.name == n)(n)
@@ -713,10 +718,11 @@ class PlaytestPage(QWidget):
         p.drawText(QRectF(pad, pad, w - 2 * pad, line), Qt.AlignRight | Qt.AlignVCenter, cost)
         art = QRectF(pad, pad + line + 2, w - 2 * pad, h * 0.38)
         final = True
-        s = self.main.project.set
+        proj = self.main.project
+        s = proj.set if proj is not None else None
         thumb = None
-        if row < self._n_custom and c.image and s.has_file(c.image):
-            thumb = thumbs.cache().get(f"{self.main.project.set_path}:{c.image}", c.image,
+        if s is not None and row < self._n_custom and c.image and s.has_file(c.image):
+            thumb = thumbs.cache().get(f"{proj.set_path}:{c.image}", c.image,
                                        lambda n=c.image, s=s: s.read_file(n))
             final = thumb is not None
         if thumb is not None:

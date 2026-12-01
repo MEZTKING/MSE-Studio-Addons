@@ -402,8 +402,8 @@ class SharingPage(QWidget):
     def _unpacked(self, folder: str):
         try:
             self.status.setText(f"Added to your decks: {Path(folder).name}")
-            self._offer_frames(getattr(self, "_frames_from", None))
-            self.main.open_project(Path(folder))
+            if not self._offer_frames(getattr(self, "_frames_from", None), open_after=Path(folder)):
+                self.main.open_project(Path(folder))
         except RuntimeError:
             return
 
@@ -415,30 +415,49 @@ class SharingPage(QWidget):
             return []
         return [n for n in sh.frames_in(Path(path)) if not (Path(data) / n).exists()]
 
-    def _offer_frames(self, path) -> None:
+    def _offer_frames(self, path, open_after: Optional[Path] = None) -> bool:
         missing = self.missing_frames(path)
         if not missing:
-            return
+            return False
         from PySide6.QtWidgets import QMessageBox
         names = ", ".join(n[len("magic-"):-len(".mse-style")] if n.startswith("magic-") else n
                           for n in missing)
         if QMessageBox.question(self, "Deck sharing",
                                 f"This deck uses {len(missing)} frame(s) you haven't got: "
                                 f"{names}. Install them in MSE now?") != QMessageBox.Yes:
-            return
+            return False
         import tempfile
         from mse_studio.core import mse_packages, styles
         data = styles.data_dir(getattr(self.main.settings, "mse_path", "") or "")
         src = Path(path)
 
         def work(progress=None, cancel=None):
-            tmp = Path(tempfile.mkdtemp()) / "frames.zip"
-            sh.frames_zip(src, missing, tmp)
-            return mse_packages.install_zip(tmp, data)
+            with tempfile.TemporaryDirectory() as td:
+                tmp = Path(td) / "frames.zip"
+                sh.frames_zip(src, missing, tmp)
+                return mse_packages.install_zip(tmp, data)
+
+        def done(_res):
+            self._frames_installed(_res)
+            if open_after is not None:
+                try:
+                    self.main.open_project(open_after)
+                except RuntimeError:
+                    return
+
+        def failed(msg):
+            self._failed(msg)
+            if open_after is not None:
+                try:
+                    self.main.open_project(open_after)
+                except RuntimeError:
+                    return
+
         job = Job(work, label="Installing the deck's frames")
-        job.signals.finished.connect(self._frames_installed)
-        job.signals.failed.connect(self._failed)
+        job.signals.finished.connect(done)
+        job.signals.failed.connect(failed)
         self._jobs.append(start(job))
+        return True
 
     def _frames_installed(self, _res):
         try:

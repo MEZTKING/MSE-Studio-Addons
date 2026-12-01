@@ -18,6 +18,7 @@ class NotesPage(QWidget):
         super().__init__()
         self.main = main
         self.path: Optional[Path] = None
+        self._dirty = False
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
         self._timer.setInterval(800)
@@ -60,6 +61,7 @@ class NotesPage(QWidget):
         self.edit.blockSignals(True)
         self.edit.setPlainText(text)
         self.edit.blockSignals(False)
+        self._dirty = False
         self._info()
 
     def refresh(self):
@@ -70,6 +72,7 @@ class NotesPage(QWidget):
 
     # ------------------------------------------------------------------
     def _changed(self):
+        self._dirty = True
         self._timer.start()
         self.info.setText("Saving…")
 
@@ -86,16 +89,18 @@ class NotesPage(QWidget):
 
     def save(self):
         self._timer.stop()
-        if self.path is None:
+        if self.path is None or not self._dirty:
             return
         text = self.edit.toPlainText()
         try:
             if self.path.exists() and self.path.read_text(encoding="utf-8") == text:
+                self._dirty = False
                 return
             self.path.write_text(text, encoding="utf-8")
         except OSError as e:
             self.info.setText(f"Couldn't save: {e}")
             return
+        self._dirty = False
         self._info()
 
     def add_checklist(self):

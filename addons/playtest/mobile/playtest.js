@@ -92,14 +92,41 @@
     if (!picked) return null;
     var i = picked[0], z = picked[1], c = cards[i];
     var list = [];
-    if (z === 'hand') {
+    if (z === 'command') {
+      list.push(['Cast to battlefield', function () {
+        if (game.battlefield.indexOf(i) < 0) game.battlefield.push(i);
+        game.log.push('Cast ' + c.name);
+      }], ['Put into hand', function () {
+        if (game.hand.indexOf(i) < 0) game.hand.push(i);
+        game.log.push(c.name + ' to hand');
+      }]);
+    } else if (z === 'hand') {
       list.push(['Play it', function () { game.play(i); }], ['Discard', function () { game.discard(i); }],
         ['On top of the library', function () { game.to_top(i); }], ['To the bottom', function () { game.to_library_bottom(i); }]);
+      if (i === commander) {
+        list.push(['Back to command zone', function () {
+          var idx = game.hand.indexOf(i); if (idx >= 0) game.hand.splice(idx, 1);
+          game.log.push(c.name + ' to command zone');
+        }]);
+      }
     } else if (z === 'battlefield') {
       list.push([game.tapped.has(i) ? 'Untap' : 'Tap', function () { game.tap(i); }], ['To the graveyard', function () { game.discard(i); }],
         ['Back to hand', function () { game.to_hand(i); }]);
+      if (i === commander) {
+        list.push(['Back to command zone', function () {
+          var idx = game.battlefield.indexOf(i); if (idx >= 0) game.battlefield.splice(idx, 1);
+          game.tapped.delete(i);
+          game.log.push(c.name + ' to command zone');
+        }]);
+      }
     } else if (z === 'graveyard') {
       list.push(['Back to hand', function () { game.to_hand(i); }]);
+      if (i === commander) {
+        list.push(['Back to command zone', function () {
+          var idx = game.graveyard.indexOf(i); if (idx >= 0) game.graveyard.splice(idx, 1);
+          game.log.push(c.name + ' to command zone');
+        }]);
+      }
     }
     return el('div', { class: 'finding' }, [el('strong', { text: c.name }), el('div', { class: 'row' }, list.map(function (a) {
       return el('button', { class: 'small', onclick: function () { a[1](); picked = null; show(); } }, [a[0]]);
@@ -145,8 +172,10 @@
     ]));
     if (game.to_bottom) app.appendChild(el('p', { class: 'kind-question', text: 'Tap ' + game.to_bottom + ' card' + (game.to_bottom > 1 ? 's' : '') + ' in your hand to put on the bottom.' }));
     if (commander !== null) {
+      var inPlay = game.hand.indexOf(commander) >= 0 || game.battlefield.indexOf(commander) >= 0 || game.graveyard.indexOf(commander) >= 0;
       app.appendChild(el('h2', { text: 'Command zone' }));
-      app.appendChild(el('div', { class: 'zone' }, [cardView(commander, 'command')]));
+      app.appendChild(el('div', { class: 'zone' }, inPlay ? [el('span', { class: 'muted', text: '(on battlefield / in another zone)' })] : [cardView(commander, 'command')]));
+      if (picked && picked[1] === 'command') app.appendChild(actions());
     }
     [['Hand', game.hand, 'hand'], ['Battlefield', game.battlefield, 'battlefield'], ['Graveyard', game.graveyard, 'graveyard']].forEach(function (z) {
       app.appendChild(el('h2', { text: z[0] + ' (' + z[1].length + ')' }));

@@ -303,19 +303,24 @@ def unpack(path: Path, target: Path) -> Path:
     if target.exists() and any(target.iterdir()):
         raise ShareError(f"{target} isn't empty.")
     target.mkdir(parents=True, exist_ok=True)
+    target_root = target.resolve()
     has_art = False
     with zipfile.ZipFile(path) as z:
         for info in z.infolist():
-            name = info.filename
-            parts = Path(name).parts
-            if name.startswith("/") or ".." in parts or not parts or info.is_dir():
+            name = info.filename.replace("\\", "/")
+            rel = Path(name)
+            parts = rel.parts
+            if (info.is_dir() or not parts or rel.is_absolute() or rel.drive
+                    or ".." in parts or any(":" in p for p in parts)):
                 continue                      # never outside the target
-            if parts[0] == "deck":
-                dst = target.joinpath(*parts[1:])
-            elif parts[0] == "art":
-                dst = target.joinpath(ART_DIR, *parts[1:])
+            if parts[0] == "deck" and len(parts) > 1:
+                dst = (target.joinpath(*parts[1:])).resolve()
+            elif parts[0] == "art" and len(parts) > 1:
+                dst = (target.joinpath(ART_DIR, *parts[1:])).resolve()
                 has_art = True
             else:
+                continue
+            if target_root not in dst.parents:
                 continue
             dst.parent.mkdir(parents=True, exist_ok=True)
             with z.open(info) as src, open(dst, "wb") as out:
@@ -328,8 +333,13 @@ def unpack(path: Path, target: Path) -> Path:
     art_dir = None
     if has_art:
         art_dir = target / ART_DIR
-    elif inside and ".." not in Path(inside).parts:
-        art_dir = target.joinpath(*Path(inside).parts)
+    elif inside:
+        rel_art = Path(inside.replace("\\", "/"))
+        if (not rel_art.is_absolute() and not rel_art.drive
+                and ".." not in rel_art.parts and not any(":" in p for p in rel_art.parts)):
+            cand = (target / rel_art).resolve()
+            if target_root in cand.parents:
+                art_dir = cand
     cfg = target / "project.json"
     try:                                      # the sender's art folder isn't on your PC
         data = json.loads(cfg.read_text(encoding="utf-8"))
