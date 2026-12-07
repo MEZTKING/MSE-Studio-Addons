@@ -23,6 +23,8 @@ SKIP_DIRS = {".cache", "__pycache__"}
 SKIP_FILES = {"history.zip"}      # your undo steps stay with you
 ART_DIR = "Shared art"                # art kept outside the sender's deck
 PICTURES = (".png", ".jpg", ".jpeg", ".webp")
+VIDEOS = (".mp4", ".webm", ".mov", ".mkv", ".avi", ".m4v")
+MEDIA_EXTS = VIDEOS + (".wav", ".mp3", ".m4a", ".ogg", ".flac")
 
 
 class ShareError(RuntimeError):
@@ -88,7 +90,7 @@ def _art(project) -> tuple[Optional[Path], str]:
         return root, ""
 
 
-def _files(project, renders: bool, art: bool):
+def _files(project, renders: bool, art: bool, media: bool = True):
     """(file on disk, name in the pack) for everything that goes in."""
     folder = Path(project.folder)
     stages = {Path(project.stage_dir(k)).resolve() for k in ("exported", "upscaled", "print")}
@@ -103,6 +105,8 @@ def _files(project, renders: bool, art: bool):
             if n.endswith((".tmp", ".partial")) or (n in SKIP_FILES and d.name == ".mse-studio"):
                 continue
             p = d / n
+            if not media and p.suffix.lower() in MEDIA_EXTS:
+                continue
             yield p, "deck/" + p.relative_to(folder).as_posix()
     if art and root is not None and not inside:
         for dirpath, _dirs, files in os.walk(root):
@@ -119,7 +123,8 @@ def frame_dirs(project, data_dir) -> list[Path]:
     use, found in MSE's data folder ``data_dir``."""
     if not data_dir:
         return []
-    names = sorted({str(getattr(c, "stylesheet", "") or "") for c in project.set.cards} - {""})
+    names = sorted(({str(getattr(project.set, "stylesheet", "") or "")}
+                    | {str(getattr(c, "stylesheet", "") or "") for c in project.set.cards}) - {""})
     out = []
     for n in names:
         d = Path(data_dir) / f"magic-{n}.mse-style"
@@ -162,9 +167,9 @@ def frames_zip(path: Path, names: list[str], out: Path) -> Path:
     return out
 
 
-def estimate(project, renders: bool, art: bool) -> int:
+def estimate(project, renders: bool, art: bool, media: bool = True) -> int:
     total = 0
-    for p, _ in _files(project, renders, art):
+    for p, _ in _files(project, renders, art, media=media):
         try:
             total += p.stat().st_size
         except OSError:
@@ -202,12 +207,12 @@ def _preview(project) -> Optional[bytes]:
 def pack(project, out: Path, by: str, note: str = "", renders: bool = False,
          art: bool = False, version: str = "",
          progress: Optional[Callable[[int, int, str], None]] = None, cancel=None,
-         frames_from=None) -> Path:
+         frames_from=None, media: bool = True) -> Path:
     """The deck in one file at ``out``. ``frames_from``: MSE's data folder –
     the frames the deck uses go in too (for friends who don't have them)."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    files = list(_files(project, renders, art))
+    files = list(_files(project, renders, art, media=media))
     if frames_from:
         files += list(_frame_files(project, frames_from))
     _root, inside = _art(project)
@@ -219,7 +224,7 @@ def pack(project, out: Path, by: str, note: str = "", renders: bool = False,
                 "when": _dt.datetime.now().isoformat(timespec="seconds"),
                 "cards": len(project.set.cards), "note": note, "renders": renders,
                 "art": art, "art_in_deck": inside if art else "",
-                "frames": bool(frames_from),
+                "frames": bool(frames_from), "media": bool(media),
                 "made_with": version}, indent=2))
             pic = _preview(project)
             if pic:
@@ -229,7 +234,7 @@ def pack(project, out: Path, by: str, note: str = "", renders: bool = False,
                     raise ShareError("Stopped.")
                 if progress and n % 10 == 0:
                     progress(n, len(files), f"Packing {p.name}")
-                kind = zipfile.ZIP_STORED if p.suffix.lower() in PICTURES + (".mse-set",) \
+                kind = zipfile.ZIP_STORED if p.suffix.lower() in PICTURES + VIDEOS + (".mse-set",) \
                     else zipfile.ZIP_DEFLATED
                 try:
                     z.write(p, arc, compress_type=kind)

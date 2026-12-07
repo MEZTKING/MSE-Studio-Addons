@@ -151,6 +151,11 @@ class SharingPage(QWidget):
                                "don't have them – offered to them when they open it")
         self.frames.setChecked(True)
         box.addWidget(self.frames)
+        self.media = QCheckBox("With videos & audio")
+        self.media.setToolTip("Include video and audio clips stored in the deck folder so friends "
+                              "can play them straight away (untick for a smaller file)")
+        self.media.setChecked(True)
+        box.addWidget(self.media)
         lay.addLayout(box)
         row = QHBoxLayout()
         b = QPushButton("Send as a file…")
@@ -288,6 +293,7 @@ class SharingPage(QWidget):
             return
         by, note = self.name.text().strip(), self.note.text().strip()
         renders, art = self.renders.isChecked(), self.art.isChecked()
+        media = self.media.isChecked()
         if not by:
             error(self, "Deck sharing", "Type your name first, so your friends see who shared "
                                         "the deck.")
@@ -300,7 +306,7 @@ class SharingPage(QWidget):
 
         def work(progress=None, cancel=None):
             return str(sh.pack(p, out, by, note, renders, art, __version__, progress, cancel,
-                               frames_from=frames_from))
+                               frames_from=frames_from, media=media))
 
         self.status.setText(f"{label}…")
         job = Job(work, label=label)
