@@ -111,7 +111,7 @@
       "size_mb": 0.0,
       "size": 31423,
       "sha256": "13653f6a98adfed85911ae5b58caf3115f9d6d0668a8eac3a15fc5ecc14afbaf",
-      "downloads": 9,
+      "downloads": 10,
       "versions": [
         {
           "version": "1.4.11",
@@ -340,7 +340,7 @@
       "size_mb": 0.0,
       "size": 43073,
       "sha256": "1299e05db9d1a289d8dc96880f1a4c0905ade164b1614483a6c9f271eb29bc0e",
-      "downloads": 5,
+      "downloads": 6,
       "versions": [
         {
           "version": "1.0.1",
@@ -381,7 +381,7 @@
       "size_mb": 0.0,
       "size": 1164,
       "sha256": "ebbb2d1524d457ff4056f47655d92f8f560912192c101d9230024a13b39c7499",
-      "downloads": 8,
+      "downloads": 9,
       "versions": [
         {
           "version": "1.0.1",
@@ -473,7 +473,7 @@
       "size_mb": 0.0,
       "size": 22609,
       "sha256": "274f51633c52062b79bcee46361e77fb8ea78df59124077be131c524392e31b2",
-      "downloads": 11,
+      "downloads": 12,
       "versions": [
         {
           "version": "1.0.4",
