@@ -24,7 +24,6 @@ get an **Update** button when a newer version is listed here.
 | [Video capture](addons/capture) | Page | Screenshots from a video or game with a hotkey, sorted into episode folders. Came with MSE Studio until 0.15.0. |
 | [Picture grabber](addons/picture-grabber) | Page | Pictures from web pages and folders, with a live mode for the biggest version of each picture. Came with MSE Studio until 0.15.0. |
 | [Dragon cards](addons/dragon-cards) | Card list | Twelve dragon ideas in every colour, with a dragon commander. |
-| [Anime archetypes](addons/anime-archetypes) | Card list | The hero, the rival, the mentor, the mascot, the sealed evil… as cards. |
 | [Gear and auras](addons/gear-and-auras) | Card list | Equipment and Auras for Voltron decks. |
 
 Card lists show up in MSE Studio's **Card ideas → Example cards**; upscaling

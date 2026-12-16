@@ -3,37 +3,6 @@
   "store": "https://github.com/MEZTKING/MSE-Studio-Addons",
   "addons": [
     {
-      "id": "anime-archetypes",
-      "name": "Anime archetypes",
-      "version": "1.0.0",
-      "kind": "cards",
-      "description": "The characters every anime has – the hero who never gives up, the eternal rival, the wise mentor, the mascot, the sealed evil – as cards for your anime decks.",
-      "author": "MEZTKING",
-      "homepage": "https://github.com/MEZTKING/MSE-Studio-Addons/tree/main/addons/anime-archetypes",
-      "license": "CC0-1.0",
-      "min_app_version": "0.11.0",
-      "tags": [
-        "anime",
-        "characters",
-        "commander"
-      ],
-      "cards": [
-        "lists/anime-archetypes.json"
-      ],
-      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/anime-archetypes-v1.0.0/anime-archetypes-1.0.0.zip",
-      "size_mb": 0.0,
-      "size": 2200,
-      "sha256": "8135ff5fe8bb2e1d09b0b491dfaf3b55586aaff46015200a057e90bd8e81a31d",
-      "downloads": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/anime-archetypes-v1.0.0/anime-archetypes-1.0.0.zip",
-          "date": "2026-10-20"
-        }
-      ]
-    },
-    {
       "id": "art-only",
       "name": "Art only",
       "version": "1.1.3",
