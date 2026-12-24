@@ -59,6 +59,36 @@ def _get(url: str, timeout: float = 60) -> bytes:
         return r.read()
 
 
+def _get_card_image(url: str, card_id: str = "") -> bytes | None:
+    """Download a card picture with short retries and Scryfall ID fallback."""
+    import time
+    import urllib.error
+    fallback = (f"https://api.scryfall.com/cards/{card_id}?format=image&version=normal"
+                if card_id else "")
+    urls = [u for u in (url or "", fallback) if u]
+    if len(urls) == 2 and urls[0] == urls[1]:
+        urls = urls[:1]
+    for idx, target in enumerate(urls):
+        for attempt in range(3):
+            try:
+                data = _get(target, timeout=15)
+                if data and len(data) >= 32:
+                    return data
+            except urllib.error.HTTPError as e:
+                if e.code in (400, 403, 404, 410) and idx + 1 < len(urls):
+                    break
+                if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                    time.sleep(0.4 * (attempt + 1))
+                    continue
+                break
+            except Exception:
+                if attempt < 2:
+                    time.sleep(0.4 * (attempt + 1))
+                    continue
+                break
+    return None
+
+
 VIEW_SORTS = [("name", "Name"), ("mv", "Mana value"), ("colour", "Colour"),
               ("type", "Card type"), ("popular", "Most played"), ("cheap", "Cheapest"),
               ("new", "Newest")]
@@ -531,26 +561,60 @@ class CardDatabasePage(QWidget):
             order.sort(key=lambda k: _sort_key(rows[k], key))
             self._set_pref("found_sort", key)
         self.grid.clear()
+        self._grid_loaded: set[int] = set()
+        blank = self._fitted(None, self.grid)
         for k in order:
             r = rows[k]
             it = QListWidgetItem(r["name"])
             it.setData(Qt.UserRole, k)
             it.setTextAlignment(Qt.AlignHCenter | Qt.AlignTop)
-            it.setIcon(self._fitted(self._thumb(r), self.grid))
+            it.setIcon(blank)
             self.grid.addItem(it)
         self.found_lbl.setText(f"{len(rows)} card(s)" + (f", {len(order)} shown" if q else "")
                                + (" (the first 300 – narrow the search)" if len(rows) >= 300
                                   else ""))
         if order:
             self.grid.setCurrentRow(0)
+        self._schedule_grid_load()
+
+    def _schedule_grid_load(self, *_):
+        t = getattr(self, "_lazy_grid", None)
+        if t is None:
+            t = self._lazy_grid = QTimer(self)
+            t.setSingleShot(True)
+            t.setInterval(60)
+            t.timeout.connect(self._load_visible_grid)
+        t.start()
+
+    def _load_visible_grid(self):
+        try:
+            if not self.grid.isVisible():
+                return
+            vp = self.grid.viewport().rect()
+            if vp.isEmpty():
+                return
+            ahead = vp.adjusted(-vp.width() // 2, -vp.height() // 2, vp.width() // 2, vp.height())
+            loaded = getattr(self, "_grid_loaded", set())
+            for i in range(self.grid.count()):
+                if i in loaded:
+                    continue
+                it = self.grid.item(i)
+                if self.grid.visualItemRect(it).intersects(ahead):
+                    loaded.add(i)
+                    pm = self._thumb(self.rows[it.data(Qt.UserRole)])
+                    if pm is not None:
+                        it.setIcon(self._fitted(pm, self.grid))
+        except (RuntimeError, IndexError):
+            return
 
     def _thumb(self, r: dict):
-        url = r.get("image")
-        if not url:
+        url = r.get("image") or ""
+        cid = r.get("id") or ""
+        if not url and not cid:
             return None
         cache = thumbs.large() if self._size() > 110 and hasattr(thumbs, "large") else \
             thumbs.cache()
-        return cache.get(f"carddb:{r['id']}", "1", lambda url=url: _get(url, 30))
+        return cache.get(f"carddb:{cid}", "1", lambda url=url, cid=cid: _get_card_image(url, cid))
 
     def _thumb_ready(self, source_id: str):
         try:
@@ -613,13 +677,15 @@ class CardDatabasePage(QWidget):
         g.setContextMenuPolicy(Qt.CustomContextMenu)
         g.customContextMenuRequested.connect(menu_fn)
         g.itemDoubleClicked.connect(lambda *_: full_fn())
+        g.verticalScrollBar().valueChanged.connect(self._schedule_grid_load)
         g.viewport().installEventFilter(self)      # its size: how big the cards are
         return g
 
     def eventFilter(self, obj, event):
         try:
-            if event.type() == QEvent.Resize:
+            if event.type() in (QEvent.Resize, QEvent.Show):
                 self._fit_timer.start()
+                self._schedule_grid_load()
         except RuntimeError:
             pass
         return False
