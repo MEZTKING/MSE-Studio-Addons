@@ -47,7 +47,7 @@
     {
       "id": "card-database",
       "name": "Card database",
-      "version": "1.4.11",
+      "version": "1.4.12",
       "kind": "page",
       "description": "Every Magic card on your PC from Scryfall's bulk data (import the file you downloaded, or download it here). Search with filters (legal in Commander, Standard, Modern…), pick random cards, build a whole deck for your format – around a commander, or around a key card in fours for 60-card formats – in a play style and themes you pick, see the cards, pick the ones you want or start a new deck with all of them, and add cards as real cards or as your own cards to edit. Decklists look cards up here first.",
       "author": "MEZTKING",
@@ -76,12 +76,17 @@
       "tasks": [
         "decklists"
       ],
-      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.11/card-database-1.4.11.zip",
+      "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.12/card-database-1.4.12.zip",
       "size_mb": 0.0,
-      "size": 31423,
-      "sha256": "13653f6a98adfed85911ae5b58caf3115f9d6d0668a8eac3a15fc5ecc14afbaf",
+      "size": 32122,
+      "sha256": "9dbd084ff247d22176eb39e7582772ecd849d7fb106266277f237301e851ff77",
       "downloads": 10,
       "versions": [
+        {
+          "version": "1.4.12",
+          "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.12/card-database-1.4.12.zip",
+          "date": "2026-12-24"
+        },
         {
           "version": "1.4.11",
           "download": "https://github.com/MEZTKING/MSE-Studio-Addons/releases/download/card-database-v1.4.11/card-database-1.4.11.zip",
